@@ -18,7 +18,7 @@ export default function DataBaseStatusPage() {
 
 function DataBaseStatus() {
   const { isLoading, data } = useSWR("api/v1/status", fetchAPI, {
-    refreshInterval: 200,
+    refreshInterval: 2000,
   });
 
   let databaseStatusInfo = "Carregando...";
