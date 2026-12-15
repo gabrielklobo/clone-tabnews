@@ -3,7 +3,7 @@ export class InternalServerError extends Error {
     super("Um erro interno nao esperado aconteceu", {
       cause,
     });
-    this.name = "Internal Server Error";
+    this.name = "InternalServerError";
     this.action = "Entre em contato com o suporte.";
     this.statusCode = statusCode || 500;
   }
@@ -23,9 +23,29 @@ export class ServiceError extends Error {
     super(message || "Servico Indisponivel no momento", {
       cause,
     });
-    this.name = "Service Error";
+    this.name = "ServiceError";
     this.action = "Verifique se o servico esta disponivel";
     this.statusCode = 503;
+  }
+
+  toJSON() {
+    return {
+      name: this.name,
+      message: this.message,
+      action: this.action,
+      status_code: this.statusCode,
+    };
+  }
+}
+
+export class ValidationError extends Error {
+  constructor({ cause, message, action }) {
+    super(message || "Um erro de validacao correu", {
+      cause,
+    });
+    this.name = "ValidationError";
+    this.action = action || "Verifique se o servico esta disponivel";
+    this.statusCode = 400;
   }
 
   toJSON() {
